@@ -80,6 +80,14 @@
 
 1차시는 55장입니다. 왜 IPC가 필요한지(입문 예제 `isolated`)와 IPC의 지도를 먼저 보고, POSIX 메시지 큐(`pmq`)와 요청–응답 서버(`mqserver` · `mqclient`)를 다룹니다. 2차시는 70장입니다. 3쪽에 예제 일곱 개를 왜 실행하는지 정리했고, POSIX 공유 메모리(`shmhello` · `shmrace`), 세마포어(`semcount`), 생산자–소비자(`ringbuf`), 스레드의 뮤텍스 · 조건 변수 · 세마포어(`thcount` · `thqueue` · `thlimit`)를 다룹니다. 실행 화면은 Ubuntu 24.04 컨테이너에서 받은 실제 화면이며, `make -C Codes/class13-01 test`(27개)와 `make -C Codes/class13-02 test`(40개)로 검사합니다. POSIX 메시지 큐와 `sem_init`은 Linux 전용입니다.
 
+## 14주차
+
+| 자료 | 교안 | 실습 |
+|---|---|---|
+| 1차시: 소켓 — 유닉스 도메인에서 TCP까지 | [PPTX V01](Presentations/week14-class01-v01.pptx) | [소스](Codes/class14-01/) |
+
+1차시는 68장입니다. 13주차에 메시지 큐로 만든 대문자 서버를 소켓으로 다시 만듭니다. 3쪽에 예제 넷을 왜 실행하는지, 4–9쪽에 기술 다섯 가지(소켓 · 주소 · 연결 · 스트림과 데이터그램 · 포트와 바이트 순서)를 미리 정리했고, 소켓 한 쌍(`sockpair`), 유닉스 도메인 서버와 클라이언트(`userver` · `uclient`), 소켓 종류와 메시지 경계(`bounds`), TCP 서버와 클라이언트(`tcpserver` · `tcpclient`)를 다룹니다. 실행 화면은 Ubuntu 24.04 컨테이너에서 받은 실제 화면이며, `make -C Codes/class14-01 test`(Linux 29개, macOS 26개)로 검사합니다. `bounds seqpacket`은 Linux 전용입니다.
+
 ## 실습 실행
 
 Ubuntu 일반 사용자 환경에서 C 컴파일러, `make`, `python3`를 준비합니다. 각 실습 폴더의 README를 따라 실행합니다.
@@ -116,3 +124,4 @@ ZIP 자료는 독립적으로 사용할 수 있도록 원래의 `weekXX-...` 파
 | V11 | 2026-11-16 | 폴더 정리: 모든 교안을 Presentations로, 모든 실습 코드와 안내 문서를 Codes로 통합. Code·Presentation·output·docs 폴더 제거, 9·10·12주차 표 추가. |
 | V12 | 2026-11-16 | 12주차 1차시 120분 진행 대본 링크 추가. |
 | V14 | 2026-11-23 | 13주차(IPC) 1차시 교안 V02 · 2차시 교안 V03 · 예제 소스 추가. |
+| V15 | 2026-11-30 | 14주차(소켓) 1차시 교안 V01 · 예제 소스 추가. |

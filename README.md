@@ -86,10 +86,13 @@
 |---|---|---|
 | 1차시: 소켓 — 유닉스 도메인에서 TCP까지 | [PPTX V01](Presentations/week14-class01-v01.pptx) | [소스](Codes/class14-01/) |
 | 2차시: TCP 서버와 채팅 — 여러 사람을 동시에 | [PPTX V02](Presentations/week14-class02-v02.pptx) | [소스](Codes/class14-02/) |
+| 3차시(보충): 네트워크 기초 — 소켓 아래에서 일어나는 일 | [PPTX V01](Presentations/week14-class03-v01.pptx) | [소스](Codes/class14-03/) |
 
 1차시는 68장입니다. 13주차에 메시지 큐로 만든 대문자 서버를 소켓으로 다시 만듭니다. 3쪽에 예제 넷을 왜 실행하는지, 4–9쪽에 기술 다섯 가지(소켓 · 주소 · 연결 · 스트림과 데이터그램 · 포트와 바이트 순서)를 미리 정리했고, 소켓 한 쌍(`sockpair`), 유닉스 도메인 서버와 클라이언트(`userver` · `uclient`), 소켓 종류와 메시지 경계(`bounds`), TCP 서버와 클라이언트(`tcpserver` · `tcpclient`)를 다룹니다. 실행 화면은 Ubuntu 24.04 컨테이너에서 받은 실제 화면이며, `make -C Codes/class14-01 test`(Linux 29개, macOS 26개)로 검사합니다. `bounds seqpacket`은 Linux 전용입니다.
 
 2차시는 78장입니다. 1차시에서 남은 숙제 두 가지(스트림에는 메시지 경계가 없다, 서버가 한 번에 한 명만 받는다)를 풀고, 줄 단위 서버와 클라이언트(`echosrv` · `echocli`), 연결마다 스레드(`thsrv`), 채팅 서버(`chatsrv`), 채팅 클라이언트(`chatcli`)를 다룹니다. 각 부의 끝에는 실제 서비스에서는 같은 문제를 어떻게 푸는지 다루는 "넓게 보기" 13장(HTTP와 메시지 경계, C10K와 서버 동시성의 역사, IRC와 요즘 메신저, 끊긴 연결과 하트비트 등)이 있습니다. 실행 화면은 Ubuntu 24.04 컨테이너에서 받은 실제 화면이며, `make -C Codes/class14-02 test`(Linux 33개)로 검사합니다. `thsrv`는 `gettid`를 써서 Linux 전용입니다.
+
+3차시(보충)는 76장입니다. 1 · 2차시에서 소켓으로 보낸 hello 한 줄이 실제로 어떻게 다른 컴퓨터에 닿는지 소켓 아래로 내려가 봅니다. 계층과 캡슐화(tcpdump로 본 프레임 한 개), 주소와 경로(`netcalc`, ARP, 라우터, NAT, IPv6, DNS), UDP와 TCP(`udpsrv` · `udpcli`, handshake · seq와 ack · 재전송 · TIME_WAIT), 저장한 패킷 파일 직접 읽기(`hdrdump`)를 다룹니다. 실행 화면은 Docker 컨테이너 셋과 서브넷 둘로 만든 실습 네트워크(만드는 법은 `Codes/class14-03/README.md`)에서 받은 실제 화면이며, `make -C Codes/class14-03 test`(38개, Linux · macOS)로 검사합니다. tcpdump · iptables 실습에는 root 권한(sudo)이 필요합니다.
 
 ## 실습 실행
 
@@ -129,3 +132,4 @@ ZIP 자료는 독립적으로 사용할 수 있도록 원래의 `weekXX-...` 파
 | V14 | 2026-11-23 | 13주차(IPC) 1차시 교안 V02 · 2차시 교안 V03 · 예제 소스 추가. |
 | V15 | 2026-11-30 | 14주차(소켓) 1차시 교안 V01 · 예제 소스 추가. |
 | V16 | 2026-12-01 | 14주차 2차시(TCP 서버 · 스레드 · 채팅) 교안 V02 · 예제 소스 추가. |
+| V17 | 2026-12-01 | 14주차 3차시(보충, 네트워크 기초) 교안 V01 · 예제 소스 추가. |
